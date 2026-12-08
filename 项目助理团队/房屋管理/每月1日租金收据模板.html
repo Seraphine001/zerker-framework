@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每月1日租金收据模板</title>
+<style>
+@page { size: A4; margin: 12mm; }
+* { box-sizing: border-box; }
+body { margin: 0; color: #000; background: #fff; font-family: "Microsoft YaHei", sans-serif; }
+.receipt { min-height: 49mm; border: 1px solid #000; padding: 4mm 7mm; break-inside: avoid; }
+h1 { font-size: 19pt; margin: 0 0 5mm; }
+p { font-size: 15pt; margin: 0 0 4mm; }
+strong { display: block; font-size: 22pt; }
+form { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin: 0 0 20px; }
+label { display: grid; gap: 4px; }
+input, button { font: inherit; color: #000; padding: 5px 7px; }
+input { width: 9em; }
+@media screen { main { max-width: 186mm; margin: 20px auto; padding: 0 12px; } }
+@media print { form { display: none; } }
+</style>
+</head>
+<body>
+<main>
+  <form id="fields">
+    <label>房号<input id="room" type="text" maxlength="24" autocomplete="off" required></label>
+    <label>月份<input id="month" type="number" min="1" max="12" step="1" required></label>
+    <label>房租（元）<input id="rent" type="number" min="0" step="0.01" required></label>
+    <button type="submit">打印收据</button>
+  </form>
+  <section class="receipt" aria-label="收据预览">
+    <h1>租金收据</h1>
+    <p>房号：<span id="room-preview">____</span></p>
+    <strong><span id="month-preview">____</span>月房租<span id="rent-preview">____</span>元</strong>
+  </section>
+</main>
+<script>
+const form = document.getElementById('fields');
+const fieldNames = ['room', 'month', 'rent'];
+
+function updateReceipt() {
+  for (const name of fieldNames) {
+    const value = document.getElementById(name).value.trim();
+    document.getElementById(`${name}-preview`).textContent = value || '____';
+  }
+}
+
+form.addEventListener('input', updateReceipt);
+form.addEventListener('submit', (event) => {
+  event.preventDefault();
+  updateReceipt();
+  window.print();
+});
+updateReceipt();
+</script>
+</body>
+</html>

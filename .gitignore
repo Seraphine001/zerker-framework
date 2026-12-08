@@ -1,0 +1,9 @@
+.env
+.env.*
+*.db
+*.sqlite
+*.sqlite3
+*.zip
+*.log
+__pycache__/
+**/事务台账.json
